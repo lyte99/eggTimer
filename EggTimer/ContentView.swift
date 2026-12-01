@@ -2,10 +2,19 @@ import SwiftUI
 
 struct ContentView: View {
     let model: TimerModel
+    /// This window's color, so several timers can be told apart.
+    let color: Color
+    /// Optional description shown at the top, e.g. "Pasta".
+    @Binding var note: String
     @AppStorage("floatOnTop") private var floatOnTop = false
+    @State private var isEditingNote = false
+    @FocusState private var noteFocused: Bool
 
     var body: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: 0) {
+            noteField
+                .padding(.horizontal, 20)
+                .padding(.vertical, 10)
             display
                 .overlay(alignment: .topTrailing) {
                     Toggle(isOn: $floatOnTop) {
@@ -18,32 +27,74 @@ struct ContentView: View {
                     .accessibilityLabel("Always on Top")
                     .padding(8)
                 }
+                .padding(20)
+                // This timer's color fills the band around the time, darkened a
+                // bit so white digits stay readable.
+                .background(color.mix(with: .black, by: 0.25), ignoresSafeAreaEdges: .horizontal)
             HStack(spacing: 10) {
                 Button("M", action: model.pressMinute)
-                    .keyboardShortcut("m", modifiers: [])
+                    .keyboardShortcut(shortcut("m"))
                     .buttonRepeatBehavior(.enabled)
                     .disabled(model.isRunning)
                     .help("Add a minute (M)")
                 Button("S", action: model.pressSecond)
-                    .keyboardShortcut("s", modifiers: [])
+                    .keyboardShortcut(shortcut("s"))
                     .buttonRepeatBehavior(.enabled)
                     .disabled(model.isRunning)
                     .help("Add a second (S)")
                 Button("Clear", action: model.pressClear)
-                    .keyboardShortcut(.escape, modifiers: [])
+                    .keyboardShortcut(shortcut(.escape))
                     .disabled(model.isRunning)
                     .help("Reset to 00:00 (Esc)")
                 Spacer(minLength: 12)
                 Button(model.isRunning ? "Stop" : "Start", action: model.pressStartStop)
-                    .keyboardShortcut(.space, modifiers: [])
+                    .keyboardShortcut(shortcut(.space))
                     .buttonStyle(.borderedProminent)
                     .help("Start / stop (Space)")
             }
             .controlSize(.large)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 16)
         }
-        .padding(20)
         .frame(width: 320)
         .background(WindowLevelSetter(floating: floatOnTop))
+    }
+
+    /// Single-key shortcuts are switched off while typing a description, so
+    /// typing "m" or a space goes into the text instead of pressing a button.
+    private func shortcut(_ key: KeyEquivalent) -> KeyboardShortcut? {
+        isEditingNote ? nil : KeyboardShortcut(key, modifiers: [])
+    }
+
+    /// Shows the description; click it to edit, Return or Esc to finish.
+    /// It's a plain label until clicked so the window never opens with the
+    /// text field focused (which would swallow the M/S/Space shortcuts).
+    @ViewBuilder private var noteField: some View {
+        Group {
+            if isEditingNote {
+                TextField("Description", text: $note)
+                    .textFieldStyle(.plain)
+                    .focused($noteFocused)
+                    .onAppear { noteFocused = true }
+                    .onSubmit { isEditingNote = false }
+                    .onExitCommand { isEditingNote = false }
+                    .onChange(of: noteFocused) { _, focused in
+                        if !focused { isEditingNote = false }
+                    }
+            } else {
+                Text(note.isEmpty ? "Add a description" : note)
+                    .foregroundStyle(note.isEmpty ? AnyShapeStyle(.tertiary) : AnyShapeStyle(.primary))
+                    .lineLimit(1)
+                    .frame(maxWidth: .infinity)
+                    .contentShape(Rectangle())
+                    .onTapGesture { isEditingNote = true }
+                    .help("Click to edit the description")
+                    .accessibilityAddTraits(.isButton)
+                    .accessibilityLabel(note.isEmpty ? "Add a description" : "Description: \(note)")
+            }
+        }
+        .font(.title3.weight(.medium))
+        .multilineTextAlignment(.center)
     }
 
     private var display: some View {

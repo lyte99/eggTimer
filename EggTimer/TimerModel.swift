@@ -84,6 +84,14 @@ final class TimerModel {
         }
     }
 
+    /// Stops counting and silences the alarm, e.g. when the window closes.
+    func shutDown() {
+        if phase == .alarming { silence() }
+        phase = .stopped
+        flashOn = false
+        stopRefresh()
+    }
+
     // MARK: Clock
 
     func tick() {

@@ -10,6 +10,7 @@
 		0794D6FE1B0FDF4782B69A7A /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7792E2D978572F71D73EF475 /* ContentView.swift */; };
 		4AC418FDE9F96CBF4B3E90D8 /* AlarmPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FA043E203D5681CFC13AE0E /* AlarmPlayer.swift */; };
 		937E7AD8D638BDDC190CF004 /* TimerModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A23B9216681AF3E8EB4C7E7 /* TimerModel.swift */; };
+		9E63E26F2C1674836235ACE6 /* TimerWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C99F428C5160E490706551B /* TimerWindow.swift */; };
 		D03EAB494E0DEF87020F80F2 /* EggTimerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7862883E0A966DBE41F71122 /* EggTimerApp.swift */; };
 		D3289D3152257612C50C6EE3 /* TimerModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC484B431CF713BC6A65E37E /* TimerModelTests.swift */; };
 		D7CCA33CEFC2CFB845F6A7A2 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55E64BBE1F20927242000675 /* SettingsView.swift */; };
@@ -32,6 +33,7 @@
 		21E5381AFB37162A091BF120 /* EggTimerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EggTimerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		41C2A0FA54490B4A19AA3CFB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		55E64BBE1F20927242000675 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		5C99F428C5160E490706551B /* TimerWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerWindow.swift; sourceTree = "<group>"; };
 		7792E2D978572F71D73EF475 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		7862883E0A966DBE41F71122 /* EggTimerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EggTimerApp.swift; sourceTree = "<group>"; };
 		8FA043E203D5681CFC13AE0E /* AlarmPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmPlayer.swift; sourceTree = "<group>"; };
@@ -58,6 +60,7 @@
 				7862883E0A966DBE41F71122 /* EggTimerApp.swift */,
 				55E64BBE1F20927242000675 /* SettingsView.swift */,
 				1A23B9216681AF3E8EB4C7E7 /* TimerModel.swift */,
+				5C99F428C5160E490706551B /* TimerWindow.swift */,
 				DC97CF4CDA1F18D61CC00163 /* WindowLevelSetter.swift */,
 			);
 			path = EggTimer;
@@ -180,6 +183,7 @@
 				D03EAB494E0DEF87020F80F2 /* EggTimerApp.swift in Sources */,
 				D7CCA33CEFC2CFB845F6A7A2 /* SettingsView.swift in Sources */,
 				937E7AD8D638BDDC190CF004 /* TimerModel.swift in Sources */,
+				9E63E26F2C1674836235ACE6 /* TimerWindow.swift in Sources */,
 				E6E3AA2C2EF8E5C9480F3F31 /* WindowLevelSetter.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

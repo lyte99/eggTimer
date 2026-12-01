@@ -12,7 +12,7 @@
 
 ---
 
-Egg Timer is a single small window with a big `MM:SS` display and the same few buttons as the plastic timer on your fridge. Set a time, hit Start, and it beeps until you stop it.
+Each Egg Timer window has a big `MM:SS` display and the same few buttons as the plastic timer on your fridge. Set a time, hit Start, and it beeps until you stop it.
 
 <p align="center">
   <img src="docs/screenshot.png" width="432" alt="The Egg Timer window showing 00:00 with M, S, Clear and Start buttons">
@@ -20,6 +20,7 @@ Egg Timer is a single small window with a big `MM:SS` display and the same few b
 
 ## Features
 
+- **Up to 8 timers at once.** File → New Timer opens another window. Each gets its own color (blue, red, green, orange, purple, teal, brown, yellow) and an optional description, like "Pasta", that also shows in the title bar and Window menu.
 - **Countdown or stopwatch.** Start from a set time to count down, or from 00:00 to count up (to 99:59).
 - **Pause and resume.** Press Start/Stop again to pause, then again to carry on.
 - **Recall.** After the alarm is silenced, the display returns to the last time you set, so rerunning it is one press.
@@ -37,6 +38,8 @@ Egg Timer is a single small window with a big `MM:SS` display and the same few b
 | Start / stop / pause | **Start** | `Space` |
 | Reset to 00:00 | **Clear** | `Esc` |
 | Silence the alarm | any button | any shortcut |
+| New timer (up to 8) | — | `⌘N` (File → New Timer) |
+| Edit the description | click the text above the time | `Return` or `Esc` to finish |
 | Always on Top | pin icon | `⌥⌘T` (also in the Window menu) |
 | Choose the alarm tone | — | `⌘,` (Settings) |
 

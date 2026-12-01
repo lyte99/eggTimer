@@ -60,7 +60,9 @@ final class AlarmPlayer {
         case "gen.classic": made = NSSound(data: Self.wav(Self.classicPattern))
         case "gen.chirp": made = NSSound(data: Self.wav(Self.chirpPattern))
         case "gen.alarm": made = NSSound(data: Self.wav(Self.alarmPattern))
-        default: made = NSSound(named: NSSound.Name(id))
+        // NSSound(named:) returns one shared instance; copy it so two timer
+        // windows alarming at once don't cut each other off.
+        default: made = NSSound(named: NSSound.Name(id))?.copy() as? NSSound
         }
         cache[id] = made
         return made

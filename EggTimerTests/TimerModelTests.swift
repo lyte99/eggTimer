@@ -135,4 +135,39 @@ struct AlarmToneTests {
             #expect(duration > 0.2 && duration < 1.0, "\(tone.name) is \(duration)s")
         }
     }
+
+    @Test func shutDownSilencesAndStops() {
+        let clock = FakeClock()
+        var silenced = 0
+        let timer = TimerModel(now: { clock.date }, silence: { silenced += 1 }, autoTick: false)
+        timer.pressSecond()
+        timer.pressStartStop()
+        clock.advance(2); timer.tick()
+        #expect(timer.phase == .alarming)
+        timer.shutDown()
+        #expect(timer.phase == .stopped)
+        #expect(silenced == 1)
+    }
+
+    @Test func separatePlayersGetSeparateSystemSounds() throws {
+        let first = try #require(AlarmPlayer().sound(for: AlarmPlayer.defaultTone))
+        let second = try #require(AlarmPlayer().sound(for: AlarmPlayer.defaultTone))
+        #expect(first !== second)
+    }
+
+    @Test func newWindowsGetUnusedColors() {
+        let registry = TimerColorRegistry()
+        var windows: [TimerWindowID] = []
+        for _ in TimerColor.palette.indices {
+            let window = TimerWindowID(colorIndex: registry.nextColor())
+            registry.register(window)
+            windows.append(window)
+        }
+        #expect(Set(windows.map(\.colorIndex)).count == TimerColor.palette.count)
+        #expect(registry.isFull)
+
+        registry.unregister(windows[2])
+        #expect(!registry.isFull)
+        #expect(registry.nextColor() == 2)   // a closed window's color is reused first
+    }
 }

@@ -17,6 +17,9 @@ struct WindowLevelSetter: NSViewRepresentable {
 
         override func viewDidMoveToWindow() {
             super.viewDidMoveToWindow()
+            // The black-and-color design only reads well with light text, so
+            // timer windows stay dark even when macOS is in light mode.
+            window?.appearance = NSAppearance(named: .darkAqua)
             apply()
         }
 
